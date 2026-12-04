@@ -1,5 +1,13 @@
 # tabnas-render
 
+<!-- tabnas-badges -->
+[![npm](https://tabnas.github.io/status/badges/render-npm.svg)](https://www.npmjs.com/package/@tabnas/render)
+[![CI](https://github.com/tabnas/render/actions/workflows/ci.yml/badge.svg)](https://github.com/tabnas/render/actions/workflows/ci.yml)
+[![go](https://tabnas.github.io/status/badges/render-go.svg)](https://pkg.go.dev/github.com/tabnas/render/go)
+[![crates.io](https://tabnas.github.io/status/badges/render-crate.svg)](https://crates.io/crates/tabnas-render)
+[![tabnas standard](https://tabnas.github.io/status/badges/render-standard.svg)](https://tabnas.github.io/status/)
+<!-- /tabnas-badges -->
+
 Renderers for the event and table protocols of alchemy's shared types
 ([`tabnas_alchemy::shared`](https://github.com/tabnas/alchemy), the protocols
 [tabnas-transduce](https://github.com/tabnas/transduce) produces): streamed
