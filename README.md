@@ -88,8 +88,10 @@ runtime as its `Renderers`.
 
 ## Build and test
 
-Sibling checkouts (`../transduce`, `../parser`, the grammars) are named by
-path in `rs/Cargo.toml`.
+The Rust crate takes alchemy's shared types, transduce, the engine and
+the grammars from crates.io, at the versions `rs/Cargo.lock` records, so
+no checkout beside this one is needed. A sibling linked for local work is
+never committed.
 
 ```bash
 make build

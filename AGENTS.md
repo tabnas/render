@@ -28,8 +28,9 @@ any of them is a dependency change.
 - **Versions track the latest release.** Every dependency is kept at its
   latest published version, and none is held on an older one.
 
-The sibling tabnas crates are taken by path from sibling checkouts
-(admin ADR-21: committed manifests stay path-only).
+The tabnas crates come from crates.io, at the versions `rs/Cargo.lock`
+records, as the third core principle below has it (admin ADR-34, which
+retired ADR-21's path-only manifests).
 
 ## Core principle: transient tasks report progress
 
@@ -38,6 +39,30 @@ with an estimate of how far through it is, as a percentage, where one can
 be made.** A build, a test run, a benchmark, a wait on CI: each prints a
 line per step or per interval. A quick command that finishes within 30
 seconds needs nothing extra.
+
+## Core principle: every port depends on published releases
+
+**Every port depends only on published releases of its dependencies.**
+This is the maintainer's instruction: "for all ports, ts,go,rs, each
+repo MUST use public published versions of deps". It covers TypeScript,
+Go and Rust alike, and every manifest this repository commits:
+
+- **A committed manifest names a published version**: an npm range that
+  the npm registry resolves, a Go module version on the module proxy, a
+  crates.io version. Never a `file:`, `link:` or `portal:` specifier or
+  a bare path, a `replace` that leaves this repository, a committed
+  `go.work`, or a Cargo `path` that leaves this repository. A path inside
+  this repository, to a harness or a benchmark of its own, names no
+  other repository and stays.
+- **CI resolves what a consumer resolves.** Every workflow builds and
+  tests this repository against the registries, at the versions its
+  manifests and lockfiles name. None clones, links or builds another
+  repository in place of a dependency.
+- **A change in another repository arrives by its release.** It is
+  published there first, and this repository's manifest then moves to
+  that release, its latest, as the first core principle has it. A
+  sibling checkout linked for local work is never committed, and a test
+  passed against one says nothing of what a consumer installs.
 
 ## What this project is
 
@@ -112,10 +137,12 @@ cargo test --doc
 cargo clippy --all-targets --all-features -- -D warnings
 ```
 
-`ci/rust/run.sh` runs exactly that and needs the sibling checkouts its
-header lists. Rendered CSV is read back with the `csv` crate and rendered
-JSON with `serde_json`; a renderer change that the oracle disagrees with
-is a defect, whatever the bytes look like. `cargo bench` (or `make bench`)
+`ci/rust/run.sh` runs exactly that, each command that resolves with
+`--locked`, so it tests the resolution the committed `rs/Cargo.lock`
+records, with every crate from crates.io and no checkout beside this one.
+Rendered CSV is read back with the `csv` crate and rendered JSON with
+`serde_json`; a renderer change that the oracle disagrees with is a
+defect, whatever the bytes look like. `cargo bench` (or `make bench`)
 runs `rs/benches/render.rs`, which prints a line per group; the numbers
 are recorded in `docs/reference.md` and belong beside the engine's in
 transduce's `docs/BENCH.md` when quoted. Only the `json_to_csv` group
