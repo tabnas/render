@@ -12,7 +12,7 @@ implementation of alchemy's `Renderers`, which a host passes to
 `tabnas_alchemy::compile`.
 
 alchemy's shared types, the engine, the transducer crate the tests and
-benches feed the renderers from, and the test grammars are sibling
-checkouts named by path in `Cargo.toml`. From this directory:
+benches feed the renderers from, and the test grammars come from
+crates.io, at the versions `Cargo.lock` records. From this directory:
 `cargo test --all-targets`, `cargo test --doc`,
 `cargo clippy --all-targets --all-features -- -D warnings`.

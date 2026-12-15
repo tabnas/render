@@ -16,30 +16,32 @@ name = "tabnas_render"
 path = "src/lib.rs"
 
 [dependencies]
-# Sibling checkouts, the standard tabnas development model: the protocols
-# this crate renders, which are alchemy's shared types (its `shared` unit
-# alone, without the language: `default-features = false`). The engine is
-# a dev-dependency: only a test reads values with it.
-tabnas-alchemy = { path = "../../alchemy/rs", default-features = false }
+# Every dependency names a published crates.io version, never a path to a
+# checkout beside this one: the crate is built and tested against what a
+# consumer gets (admin ADR-34). The protocols this crate renders are
+# alchemy's shared types (its `shared` unit alone, without the language:
+# `default-features = false`). The engine is a dev-dependency: only a test
+# reads values with it.
+tabnas-alchemy = { version = "0.4.1", default-features = false }
 
 [dev-dependencies]
 # The engine, for tests/json_readback.rs, which reads rendered JSON back with
-# the engine's `Value` (a sibling checkout, like the rest).
-tabnas = { package = "tabnas-parser", path = "../../parser/rs" }
+# the engine's `Value` (from crates.io, like the rest).
+tabnas = { package = "tabnas-parser", version = "0.12.22" }
 # The sources and the table transducer the tests and the benches feed the
 # renderers from.
-tabnas-transduce = { path = "../../transduce/rs" }
-tabnas-json = { path = "../../json/rs" }
-tabnas-jsonl = { path = "../../jsonl/rs" }
-tabnas-yaml = { path = "../../yaml/rs" }
-tabnas-csv = { path = "../../csv/rs" }
+tabnas-transduce = "0.6.9"
+tabnas-json = "0.5.21"
+tabnas-jsonl = "0.1.20"
+tabnas-yaml = "0.5.34"
+tabnas-csv = "0.6.11"
 serde_json = { version = "1.0", features = ["preserve_order"] }
 # Independent CSV reader, the oracle the rendered CSV is read back with.
 csv = "1.3"
 criterion = { version = "0.7", default-features = false }
 # The fleet's fixture loader, escape codec and runner, for the shared
 # test/spec fixtures every runtime runs (rs/tests/spec_*.rs).
-tabnas-support = { path = "../../support/rs", features = ["serde_json"] }
+tabnas-support = { version = "0.3.9", features = ["serde_json"] }
 
 [[bench]]
 name = "render"
