@@ -358,9 +358,9 @@ dependencies = [
 
 [[package]]
 name = "tabnas-alchemy"
-version = "0.4.1"
+version = "0.4.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "993c296d22601009585de11d0f30a4be6330f0fbf7d2b9e1b3f58eadf59c8aac"
+checksum = "6449183b34d680c30ce9cd06077228551170f553f5768e186998c165755d17fc"
 dependencies = [
  "indexmap",
  "serde_json",
@@ -455,9 +455,9 @@ dependencies = [
 
 [[package]]
 name = "tabnas-transduce"
-version = "0.6.9"
+version = "0.6.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c963cf2c1ccf0443916d38a82773b31f534f59cff4003e73fb938c7027981bb8"
+checksum = "6ab8a432ed3ac697be0b983f23fab031e1cccc316a8f2428108935442c201678"
 dependencies = [
  "tabnas-alchemy",
  "tabnas-parser",

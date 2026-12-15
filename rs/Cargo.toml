@@ -22,7 +22,7 @@ path = "src/lib.rs"
 # alchemy's shared types (its `shared` unit alone, without the language:
 # `default-features = false`). The engine is a dev-dependency: only a test
 # reads values with it.
-tabnas-alchemy = { version = "0.4.1", default-features = false }
+tabnas-alchemy = { version = "0.4.2", default-features = false }
 
 [dev-dependencies]
 # The engine, for tests/json_readback.rs, which reads rendered JSON back with
@@ -30,7 +30,7 @@ tabnas-alchemy = { version = "0.4.1", default-features = false }
 tabnas = { package = "tabnas-parser", version = "0.12.22" }
 # The sources and the table transducer the tests and the benches feed the
 # renderers from.
-tabnas-transduce = "0.6.9"
+tabnas-transduce = "0.6.10"
 tabnas-json = "0.5.21"
 tabnas-jsonl = "0.1.20"
 tabnas-yaml = "0.5.34"
